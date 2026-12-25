@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1769d2"><meta name="description" content="FINORA - pengelolaan keuangan pribadi">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="styles.css"><title>FINORA — Personal Finance</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <div><div class="eyebrow" id="greeting">Selamat datang</div><div class="brand">FINORA<span>.</span></div></div>
+  <div class="top-actions"><button class="icon-btn" id="privacyBtn" aria-label="Sembunyikan saldo"><i class="bi bi-eye"></i></button><button class="icon-btn" id="settingsBtn" aria-label="Pengaturan"><i class="bi bi-gear"></i></button></div>
+</header>
+<main>
+<section class="page active" id="page-home">
+  <div class="hero-card">
+    <div class="hero-top"><span>Total saldo</span><span class="live-dot">● Keuangan saya</span></div>
+    <div class="balance" id="totalBalance">Rp0</div>
+    <div class="balance-foot">Dari seluruh dompet yang tercatat</div>
+    <div class="summary-grid">
+      <div class="summary-item"><span><i class="bi bi-arrow-down-left-circle"></i> Pemasukan bulan ini</span><strong id="monthIncome">Rp0</strong></div>
+      <div class="summary-item"><span><i class="bi bi-arrow-up-right-circle"></i> Pengeluaran bulan ini</span><strong id="monthExpense">Rp0</strong></div>
+    </div>
+  </div>
+  <div class="quick-actions">
+    <button data-action="income"><span class="quick-icon income-bg"><i class="bi bi-plus-lg"></i></span><b>Tambah</b><small>Pemasukan</small></button>
+    <button data-action="expense"><span class="quick-icon expense-bg"><i class="bi bi-dash-lg"></i></span><b>Catat</b><small>Pengeluaran</small></button>
+    <button data-action="transfer"><span class="quick-icon transfer-bg"><i class="bi bi-arrow-left-right"></i></span><b>Transfer</b><small>Antar dompet</small></button>
+    <button data-nav="wallets"><span class="quick-icon wallet-bg"><i class="bi bi-wallet2"></i></span><b>Dompet</b><small>Kelola akun</small></button>
+  </div>
+  <section class="section-block">
+    <div class="section-heading"><div><h2>Dompet saya</h2><p>Ringkasan saldo setiap akun</p></div><button class="text-btn" data-nav="wallets">Lihat semua <i class="bi bi-chevron-right"></i></button></div>
+    <div id="homeWallets" class="wallet-list compact"></div>
+  </section>
+  <section class="section-block">
+    <div class="section-heading"><div><h2>Arus keuangan</h2><p>Pemasukan dan pengeluaran 6 bulan</p></div><span class="mini-chip">6 bulan</span></div>
+    <div class="chart-card"><div class="chart-legend"><span><i class="legend-dot green"></i>Pemasukan</span><span><i class="legend-dot red"></i>Pengeluaran</span></div><div id="cashflowChart" class="bar-chart"></div></div>
+  </section>
+  <section class="section-block">
+    <div class="section-heading"><div><h2>Transaksi terbaru</h2><p>Aktivitas keuangan terakhir</p></div><button class="text-btn" data-nav="transactions">Lihat semua <i class="bi bi-chevron-right"></i></button></div>
+    <div id="recentTransactions" class="transaction-list"></div>
+  </section>
+</section>
+
+<section class="page" id="page-wallets">
+  <div class="page-title-row"><div><div class="eyebrow dark">KEUANGAN SAYA</div><h1>Dompet</h1><p>Kelola rekening dan uang tunai.</p></div><button class="primary-small" id="addWalletBtn"><i class="bi bi-plus-lg"></i> Tambah</button></div>
+  <div class="wallet-total-card"><span>Total seluruh dompet</span><strong id="walletTotal">Rp0</strong><small>Saldo berdasarkan pencatatan manual</small></div>
+  <div class="section-heading standalone"><div><h2>Semua dompet</h2><p id="walletCount">0 akun</p></div></div>
+  <div id="walletList" class="wallet-list"></div>
+  <div class="info-note"><i class="bi bi-info-circle"></i><span>FINORA mencatat saldo secara manual. Aplikasi belum terhubung langsung ke rekening bank atau e-wallet.</span></div>
+</section>
+
+<section class="page" id="page-transactions">
+  <div class="page-title-row"><div><div class="eyebrow dark">RIWAYAT KEUANGAN</div><h1>Transaksi</h1><p>Pantau setiap uang masuk dan keluar.</p></div><button class="round-primary" id="transactionAddBtn"><i class="bi bi-plus-lg"></i></button></div>
+  <div class="filter-row"><input id="searchInput" class="search-input" placeholder="Cari transaksi..." aria-label="Cari transaksi"><select id="typeFilter" class="filter-select"><option value="all">Semua jenis</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option><option value="transfer">Transfer</option></select></div>
+  <div class="filter-row second"><input type="date" id="fromDate" aria-label="Dari tanggal"><input type="date" id="toDate" aria-label="Sampai tanggal"><button class="clear-filter" id="clearFilters">Reset</button></div>
+  <div class="transaction-summary" id="transactionSummary"></div>
+  <div id="transactionList" class="transaction-list"></div>
+</section>
+
+<section class="page" id="page-savings">
+  <div class="page-title-row"><div><div class="eyebrow dark">RENCANA MASA DEPAN</div><h1>Tabungan</h1><p>Bangun tujuan finansialmu.</p></div><button class="primary-small" id="addGoalBtn"><i class="bi bi-plus-lg"></i> Target</button></div>
+  <div class="savings-intro"><div class="savings-symbol"><i class="bi bi-bullseye"></i></div><div><b>Setiap langkah berarti.</b><p>Buat target dan pantau perkembangannya.</p></div></div>
+  <div id="goalList" class="goal-list"></div>
+  <div class="info-note"><i class="bi bi-info-circle"></i><span>Target tabungan pada versi ini adalah pencatatan progres. Setoran/penarikan belum memindahkan saldo dompet secara otomatis.</span></div>
+</section>
+
+<section class="page" id="page-statistics">
+  <div class="page-title-row"><div><div class="eyebrow dark">RINGKASAN</div><h1>Statistik</h1><p>Kenali pola keuanganmu.</p></div></div>
+  <div class="stats-period"><button class="period-btn selected" data-period="month">Bulan ini</button><button class="period-btn" data-period="year">Tahun ini</button></div>
+  <div class="stats-cards"><div><span>Total pemasukan</span><strong class="positive" id="statIncome">Rp0</strong></div><div><span>Total pengeluaran</span><strong class="negative" id="statExpense">Rp0</strong></div></div>
+  <div class="chart-card stats-chart"><h3>Perbandingan arus uang</h3><div id="statsChart" class="bar-chart large"></div></div>
+  <div class="section-heading standalone"><div><h2>Pengeluaran per kategori</h2><p>Distribusi transaksi keluar</p></div></div><div id="categoryBreakdown" class="category-list"></div>
+  <button class="outline-btn full" id="exportCsvBtn"><i class="bi bi-download"></i> Ekspor transaksi CSV</button>
+</section>
+</main>
+<nav class="bottom-nav">
+  <button class="nav-item active" data-nav="home"><i class="bi bi-house-door"></i><span>Beranda</span></button>
+  <button class="nav-item" data-nav="wallets"><i class="bi bi-wallet2"></i><span>Dompet</span></button>
+  <button class="nav-item center-nav" data-action="expense"><span><i class="bi bi-plus-lg"></i></span><small>Tambah</small></button>
+  <button class="nav-item" data-nav="transactions"><i class="bi bi-arrow-left-right"></i><span>Transaksi</span></button>
+  <button class="nav-item" data-nav="savings"><i class="bi bi-bullseye"></i><span>Tabungan</span></button>
+</nav>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="sheet-handle"></div><div class="modal-head"><h2 id="modalTitle">Tambah transaksi</h2><button class="icon-btn close-modal" aria-label="Tutup"><i class="bi bi-x-lg"></i></button></div><div id="modalContent"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
